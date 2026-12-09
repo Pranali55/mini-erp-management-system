@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini ERP | Operations Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">E</span><div><b>Elevate ERP</b><small>Business workspace</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview">▦ &nbsp; Overview</button>
+    <button class="nav" data-view="products">▣ &nbsp; Products & Stock</button>
+    <button class="nav" data-view="customers">♙ &nbsp; Customers</button>
+    <button class="nav" data-view="suppliers">◇ &nbsp; Suppliers</button>
+    <button class="nav" data-view="orders">⇄ &nbsp; Sales Orders</button>
+    <button class="nav" data-view="movements">☷ &nbsp; Stock Movements</button>
+    <div class="sidebar-foot">MINI ERP · DEMO EDITION</div>
+  </aside>
+  <main class="main">
+    <header><div><p class="eyebrow">BUSINESS OPERATIONS</p><h1 id="page-title">Overview</h1></div><div class="user"><span class="avatar">AD</span><span><b>Admin User</b><small>Workspace admin</small></span></div></header>
+    <section id="overview" class="view">
+      <div class="welcome"><div><span class="eyebrow light">YOUR BUSINESS AT A GLANCE</span><h2>Good day, Admin.</h2><p>Here’s what’s happening across your operations.</p></div><div class="welcome-icon">✦</div></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-head"><div><h3>Inventory snapshot</h3><p>Products that need attention</p></div><button class="text-btn" data-goto="products">View inventory →</button></div><div id="low-stock"></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common operations</p></div></div><div class="quick-actions"><button data-goto="products"><span>＋</span><b>Add product</b><small>Register new inventory</small></button><button data-goto="orders"><span>↗</span><b>Create order</b><small>Start a sales order</small></button><button data-goto="customers"><span>♙</span><b>Add customer</b><small>Grow your customer list</small></button></div></div>
+      </div>
+    </section>
+    <section id="products" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Products & inventory</h3><p>Manage your catalogue and available stock.</p></div><button class="primary" id="show-product-form">＋ Add product</button></div><div id="product-form" class="form-box hidden"><form id="new-product"><input name="sku" placeholder="SKU" required><input name="name" placeholder="Product name" required><input name="category" placeholder="Category" value="General"><input name="unit_price" type="number" min="0" step=".01" placeholder="Unit price" required><input name="stock_qty" type="number" min="0" placeholder="Opening stock" required><input name="reorder_level" type="number" min="0" value="5" placeholder="Reorder level"><button class="primary">Save product</button></form></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>UNIT PRICE</th><th>AVAILABLE</th><th>STATUS</th></tr></thead><tbody id="products-table"></tbody></table></div></div></section>
+    <section id="customers" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Customers</h3><p>Customer directory and contact details.</p></div><button class="primary" id="show-customer-form">＋ Add customer</button></div><div id="customer-form" class="form-box hidden"><form id="new-customer"><input name="name" placeholder="Customer name" required><input name="email" type="email" placeholder="Email"><input name="phone" placeholder="Phone"><input name="address" placeholder="Address"><button class="primary">Save customer</button></form></div><div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>ADDRESS</th></tr></thead><tbody id="customers-table"></tbody></table></div></div></section>
+    <section id="suppliers" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Suppliers</h3><p>Manage supplier contacts.</p></div><button class="primary" id="show-supplier-form">＋ Add supplier</button></div><div id="supplier-form" class="form-box hidden"><form id="new-supplier"><input name="name" placeholder="Supplier name" required><input name="company" placeholder="Company"><input name="email" placeholder="Email"><input name="phone" placeholder="Phone"><button class="primary">Save supplier</button></form></div><div class="table-wrap"><table><thead><tr><th>SUPPLIER</th><th>COMPANY</th><th>EMAIL</th><th>PHONE</th></tr></thead><tbody id="suppliers-table"></tbody></table></div></div></section>
+    <section id="orders" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Sales orders</h3><p>Create and process customer orders.</p></div><button class="primary" id="show-order-form">＋ Create order</button></div><div id="order-form" class="form-box hidden"><form id="new-order"><select name="customer_id" id="order-customer" required></select><div id="order-lines"><div class="order-line"><select class="product-select" required></select><input type="number" class="qty" min="1" value="1" required></div></div><button type="button" class="secondary" id="add-line">＋ Add line</button><input name="notes" placeholder="Order notes (optional)"><button class="primary">Create pending order</button></form></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="orders-table"></tbody></table></div></div></section>
+    <section id="movements" class="view hidden"><div class="panel"><div class="panel-head"><div><h3>Stock movement ledger</h3><p>Recent inventory changes and references.</p></div></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>PRODUCT</th><th>TYPE</th><th>CHANGE</th><th>REFERENCE</th><th>NOTE</th></tr></thead><tbody id="movements-table"></tbody></table></div></div></section>
+    <div id="toast" class="toast"></div>
+    <footer>Elevate ERP · Mini ERP Management System <span>Built with FastAPI & SQLAlchemy</span></footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>

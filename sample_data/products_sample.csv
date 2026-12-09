@@ -1,0 +1,4 @@
+sku,name,category,unit_price,stock_qty,reorder_level
+LAP-002,Developer Laptop,Electronics,62000,8,3
+CAB-001,USB-C Cable,Accessories,450,40,10
+PRI-001,Office Printer,Office,18500,4,2
